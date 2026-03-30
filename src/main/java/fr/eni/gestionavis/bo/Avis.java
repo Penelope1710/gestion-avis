@@ -29,4 +29,7 @@ public class Avis {
 
     @Field(name = "date")
     private LocalDateTime date;
+
+    @Field(name = "client")
+    private Client client;
 }

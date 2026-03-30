@@ -12,6 +12,7 @@ import java.io.Serializable;
 @AllArgsConstructor
 @Data
 @Builder
+//représentation sous forme de chaine de caractères : Serializable
 public class BouteilleId implements Serializable {
 
     @Field(name = "bottle_id")
