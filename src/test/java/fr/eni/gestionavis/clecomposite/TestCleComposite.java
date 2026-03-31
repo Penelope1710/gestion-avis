@@ -31,7 +31,7 @@ public class TestCleComposite {
                 .build();
 
         Bouteille bouteille = Bouteille.builder()
-                .bouteilleId(bouteilleId)
+                .id(bouteilleId)
                 .nom("Vin blanc Eni")
                 .build();
 

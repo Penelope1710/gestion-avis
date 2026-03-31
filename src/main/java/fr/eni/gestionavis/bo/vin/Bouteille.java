@@ -18,7 +18,7 @@ import org.springframework.data.mongodb.core.mapping.Field;
 public class Bouteille {
 
     @Id
-    private BouteilleId bouteilleId;
+    private BouteilleId id;
 
     @Field(name = "name")
     private String nom;
