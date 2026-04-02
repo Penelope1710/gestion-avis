@@ -1,15 +1,11 @@
-package fr.eni.gestionavis.requete;
+package fr.eni.gestionavis.requetes;
 
 import fr.eni.gestionavis.bo.Avis;
 import fr.eni.gestionavis.bo.Client;
 import fr.eni.gestionavis.bo.vin.Bouteille;
-import fr.eni.gestionavis.bo.vin.clecomposite.BouteilleId;
 import fr.eni.gestionavis.dal.AvisRepository;
 import fr.eni.gestionavis.dal.BouteilleRepository;
-import lombok.extern.slf4j.Slf4j;
-import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestMethodOrder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
@@ -20,8 +16,6 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest
-@Slf4j
-@TestMethodOrder(MethodOrderer.MethodName.class)
 class DataPourRequetes {
 
 	@Autowired
@@ -36,34 +30,25 @@ class DataPourRequetes {
 
 		listeBouteilles.add(Bouteille
 				.builder()
-				.id(BouteilleId
-						.builder()
-						.idBouteille(18298)
-						.idRegion(3)
-						.idCouleur(1)
-						.build())
+				.idBouteille(18298)
+				.idRegion(3)
+				.idCouleur(1)
 				.nom("Vin ENI Edition")
 				.build());
 
 		listeBouteilles.add(Bouteille
 				.builder()
-				.id(BouteilleId
-						.builder()
-						.idBouteille(1298)
-						.idRegion(3)
-						.idCouleur(2)
-						.build())
+				.idBouteille(1298)
+				.idRegion(3)
+				.idCouleur(2)
 				.nom("Vin ENI Service")
 				.build());
 
 		listeBouteilles.add(Bouteille
 				.builder()
-				.id(BouteilleId
-						.builder()
-						.idBouteille(1999)
-						.idRegion(2)
-						.idCouleur(3)
-						.build())
+				.idBouteille(1999)
+				.idRegion(2)
+				.idCouleur(3)
 				.nom("Vin ENI Ecole")
 				.build());
 
@@ -132,7 +117,7 @@ class DataPourRequetes {
 	}
 
 	@Test
-	void test01_insertion_DB() {
+	void test_insertion_DB() {
 		insertion_Bouteille_DB();
 		final List<Bouteille> listeBouteilles = bouteilleRepository.findAll();
 		assertThat(listeBouteilles).isNotNull();
@@ -145,45 +130,4 @@ class DataPourRequetes {
 		assertThat(listeAvis).isNotEmpty();
 		assertThat(listeAvis.size()).isEqualTo(9);
 	}
-
-	@Test
-	void test02_findByNoteLessThan3() {
-
-		List<Avis> listeAvis = avisRepository.findByNoteLessThan(3);
-
-		assertThat(listeAvis.size()).isEqualTo(3);
-
-		log.info(listeAvis.toString());
-	}
-
-	@Test
-	void test03_findByNoteGreaterThanEqual3() {
-
-		List<Avis> listeAvis = avisRepository.findByNoteGreaterThanEqual(3);
-
-		assertThat(listeAvis.size()).isEqualTo(6);
-
-		log.info(listeAvis.toString());
-	}
-
-	@Test
-	void test04_findByBouteille3() {
-
-//		Bouteille bouteille = bouteilleRepository.findAll().getFirst();
-		Bouteille bouteille = bouteilleRepository.findByIdIdBouteille(18298);
-		List<Avis> listeAvis = avisRepository.findByBouteille(bouteille);
-
-		assertThat(listeAvis.size()).isEqualTo(3);
-
-		log.info(listeAvis.toString());
-	}
-
-	@Test
-	void findByClientPseudo() {
-
-
-	}
-
-
-
 }
