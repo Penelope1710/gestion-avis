@@ -1,6 +1,5 @@
 package fr.eni.gestionavis.bo.vin;
 
-import fr.eni.gestionavis.bo.vin.clecomposite.BouteilleId;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -18,7 +17,7 @@ import org.springframework.data.mongodb.core.mapping.Field;
 public class Bouteille {
 
     @Id
-    private BouteilleId id;
+    private int idBouteille;
 
     @Field(name = "name")
     private String nom;
