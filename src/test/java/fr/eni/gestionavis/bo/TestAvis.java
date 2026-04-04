@@ -1,8 +1,8 @@
+
 package fr.eni.gestionavis.bo;
 
 import fr.eni.gestionavis.dal.AvisRepository;
 import lombok.extern.slf4j.Slf4j;
-import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
@@ -12,52 +12,43 @@ import org.springframework.boot.test.context.SpringBootTest;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 @Slf4j
-@TestMethodOrder(MethodOrderer.MethodName.class)
 @SpringBootTest
+@TestMethodOrder(MethodOrderer.MethodName.class)
 public class TestAvis {
 
     @Autowired
-    private AvisRepository avisRepository;
+    AvisRepository avisRepository;
 
     @Test
-    void test01_sauverUnAvis() {
-
-        Avis avis = Avis.builder()
+    void test01_save_avis_sans_commentaire_cours() {
+        Avis avis = Avis
+                .builder()
                 .note(4)
-                .commentaire("Un vin d'une grande qualité")
-                .date(LocalDateTime.of(2023, 07, 24, 10, 45))
+                .commentaire("Vin délicieux")
+                .date(LocalDateTime.now())
                 .build();
-
         Avis avisDB = avisRepository.save(avis);
 
-        log.info(avisDB.toString());
+        //Vérifier que l'identifiant n'est pas nul
+        assertThat(avisDB.getId()).isNotNull();
+        assertThat(avisDB.getId()).isNotBlank();
+        //Vérifier que tous les attributs sont remplis et non nuls
+        assertThat(avisDB.getNote()).isEqualTo(4);
+        assertThat(avisDB.getCommentaire()).isNotNull();
+        assertThat(avisDB.getCommentaire()).isNotBlank();
+        assertThat(avisDB.getDate()).isNotNull();
 
-        Assertions.assertThat(avis.getId()).isNotBlank();
+        log.info(avisDB.toString());
     }
 
     @Test
-    void test01_remonterTousLesAvis() {
-
-        Avis avis1 = Avis.builder()
-                .note(4)
-                .commentaire("Un vin d'une grande qualité")
-                .date(LocalDateTime.of(2023, 07, 24, 10, 45))
-                .build();
-
-        Avis avis2 = Avis.builder()
-                .note(5)
-                .commentaire("Un vin exceptionnel")
-                .date(LocalDateTime.of(202, 9, 8, 10, 45))
-                .build();
-
-        avisRepository.save(avis1);
-        avisRepository.save(avis2);
-
-        List<Avis> listAvis = avisRepository.findAll();
-
-        log.info(listAvis.toString());
-
-        Assertions.assertThat(listAvis.size()).isGreaterThan(0);
+    void test02_findAll_avis() {
+        List<Avis> listeAvis = avisRepository.findAll();
+        assertThat(listeAvis).isNotNull();
+        assertThat(listeAvis).isNotEmpty();
+        log.info(listeAvis.toString());
     }
 }
